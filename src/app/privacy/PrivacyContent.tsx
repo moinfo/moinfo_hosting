@@ -12,7 +12,7 @@ export function PrivacyContent() {
           Privacy Policy
         </Title>
         <Text c="dimmed" className={classes.lastUpdated}>
-          Last Updated: March 2026
+          Last Updated: December 2026
         </Text>
 
         <Text className={classes.paragraph}>
@@ -218,8 +218,8 @@ export function PrivacyContent() {
         <Text className={classes.paragraph}>
           We may use third-party service providers to support our operations.
           These providers are carefully vetted and are required to protect your
-          data in accordance with applicable privacy laws and our contractual
-          obligations.
+          data in accordance with the Personal Data Protection Act, 2022, and
+          our contractual obligations.
         </Text>
 
         {/* 10. Children's Privacy */}
@@ -241,6 +241,22 @@ export function PrivacyContent() {
           We may update this Privacy Policy from time to time. Any changes will
           be communicated to users via email or a notice on our website. We
           encourage you to review this policy periodically.
+        </Text>
+
+        {/* 12. Tanzanian Data Protection Law */}
+        <Title order={2} className={classes.sectionTitle}>
+          12. Compliance with Tanzanian Data Protection Law
+        </Title>
+        <Text className={classes.paragraph}>
+          Moinfo Hosting is registered and operates in the United Republic of
+          Tanzania, and processes personal data in accordance with the{" "}
+          <strong>Personal Data Protection Act, 2022</strong> (Act No. 11 of
+          2022) and its regulations, which govern how personal data is
+          collected, processed, and protected within Tanzania. If you believe
+          your rights under the Act have not been respected, you may lodge a
+          complaint with the <strong>Personal Data Protection Commission
+          (PDPC)</strong>, the authority responsible for enforcing the Act, in
+          addition to contacting us directly using the details below.
         </Text>
 
         {/* Contact */}

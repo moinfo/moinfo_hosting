@@ -100,6 +100,20 @@ export async function getPublicStats(): Promise<PublicStats> {
   return res.json();
 }
 
+/**
+ * Real, currently-active domain names for the "Sites We Host" favicon wall —
+ * backed by GET /api/public/domains/showcase. Nothing about who registered
+ * them, just the domain names (already public: anyone can look these up).
+ */
+export async function getDomainShowcase(): Promise<string[]> {
+  const res = await fetch(`${MOBILLING_API}/public/domains/showcase`, {
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error(`Domain showcase failed (${res.status})`);
+  const body = await res.json();
+  return body.domains as string[];
+}
+
 /** "mybusiness" -> "mybusiness.co.tz"; leaves an explicit extension alone. */
 export function normaliseDomain(input: string): string {
   const cleaned = input

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { isSabaSabaActive } from "@/data/sabaSaba";
 
 // Required for `output: "export"` — the sitemap is generated at build time.
 export const dynamic = "force-static";
@@ -13,12 +14,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
-    {
-      url: `${SITE_URL}/saba-saba`,
-      lastModified: new Date(),
-      changeFrequency: "daily",
-      priority: 0.95,
-    },
+    // Only list the Saba Saba promo page while its window is open — once it
+    // ends the page stays reachable (showing "offer ended") but shouldn't be
+    // promoted to crawlers as a high-priority, daily-changing page.
+    ...(isSabaSabaActive()
+      ? [
+          {
+            url: `${SITE_URL}/saba-saba`,
+            lastModified: new Date(),
+            changeFrequency: "daily" as const,
+            priority: 0.95,
+          },
+        ]
+      : []),
     {
       url: `${SITE_URL}/domains`,
       lastModified: new Date(),

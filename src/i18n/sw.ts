@@ -62,6 +62,7 @@ export const sw: Translations = {
   "saba.hero.ended": "Ofa hii imeisha \u2014 wasiliana nasi kupata bei zetu za sasa.",
   "saba.hero.cta": "Agiza kupitia WhatsApp",
   "saba.orderNow": "Agiza Sasa",
+  "saba.orderEnded": "Ofa Imeisha",
   "saba.promo.label": "Kodi ya ofa:",
   "saba.promo.apply":
     "Weka kodi hii wakati wa malipo ili kupata punguzo lako la 50% la Saba Saba.",

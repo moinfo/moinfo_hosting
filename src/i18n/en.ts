@@ -62,6 +62,7 @@ export const en: Translations = {
   "saba.hero.ended": "This offer has ended — contact us for our current prices.",
   "saba.hero.cta": "Order via WhatsApp",
   "saba.orderNow": "Order Now",
+  "saba.orderEnded": "Offer Ended",
   "saba.promo.label": "Promo code:",
   "saba.promo.apply":
     "Enter this code at checkout to unlock your 50% Saba Saba discount.",

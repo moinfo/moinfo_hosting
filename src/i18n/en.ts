@@ -11,6 +11,7 @@ export const en: Translations = {
   "nav.hosting.reseller": "Linux Reseller",
   "nav.webDesign": "Web Design",
   "nav.domains": "Domains",
+  "nav.software": "Software",
   "nav.features": "Features",
   "nav.contact": "Contact",
   "nav.clientArea": "Client Area",
@@ -433,9 +434,11 @@ export const en: Translations = {
   "footer.termsOfService": "Terms of Service",
 
   // Footer Links
+  "footer.company": "Company",
   "footer.aboutUs": "About Us",
+  "footer.ourSoftware": "Our Software",
+  "footer.faq": "FAQ",
   "footer.contact": "Contact",
-  "footer.blog": "Blog",
   "footer.careers": "Careers",
   "footer.webHosting": "Web Hosting",
   "footer.emailHosting": "Email Hosting",

@@ -19,6 +19,7 @@ export const navLinks: NavLink[] = [
   },
   { labelKey: "nav.domains", href: "/domains" },
   { labelKey: "nav.webDesign", href: "/website-design" },
+  { labelKey: "nav.software", href: "/software" },
   { labelKey: "nav.features", href: "/features" },
   { labelKey: "nav.contact", href: "/contact" },
 ];

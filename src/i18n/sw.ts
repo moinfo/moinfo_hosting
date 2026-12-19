@@ -11,6 +11,7 @@ export const sw: Translations = {
   "nav.hosting.reseller": "Linux Reseller",
   "nav.webDesign": "Ubunifu wa Tovuti",
   "nav.domains": "Vikoa",
+  "nav.software": "Mifumo",
   "nav.features": "Huduma",
   "nav.contact": "Wasiliana",
   "nav.clientArea": "Eneo la Mteja",
@@ -434,9 +435,11 @@ export const sw: Translations = {
   "footer.termsOfService": "Masharti ya Huduma",
 
   // Footer Links
+  "footer.company": "Kampuni",
   "footer.aboutUs": "Kuhusu Sisi",
+  "footer.ourSoftware": "Mifumo Yetu",
+  "footer.faq": "Maswali Yanayoulizwa Mara kwa Mara",
   "footer.contact": "Wasiliana",
-  "footer.blog": "Blogu",
   "footer.careers": "Kazi",
   "footer.webHosting": "Web Hosting",
   "footer.emailHosting": "Email Hosting",

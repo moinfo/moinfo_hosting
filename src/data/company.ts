@@ -23,10 +23,11 @@ export const company = {
 
 export const footerLinks = {
   company: [
-    { labelKey: "footer.aboutUs", href: "#" },
+    { labelKey: "footer.aboutUs", href: "/about" },
+    { labelKey: "footer.ourSoftware", href: "/software" },
+    { labelKey: "footer.faq", href: "/faq" },
+    { labelKey: "footer.careers", href: "/careers" },
     { labelKey: "footer.contact", href: "/contact" },
-    { labelKey: "footer.blog", href: "#" },
-    { labelKey: "footer.careers", href: "#" },
   ],
   hosting: [
     { labelKey: "footer.webHosting", href: "/web-hosting" },

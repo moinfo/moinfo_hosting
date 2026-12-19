@@ -82,6 +82,22 @@ export function Footer() {
             </div>
           </div>
 
+          {/* Company Column */}
+          <div>
+            <h4 className={classes.columnTitle}>
+              <span
+                className={classes.columnDot}
+                style={{ background: "var(--mantine-color-brand-yellow-5)" }}
+              />
+              {t("footer.company")}
+            </h4>
+            {footerLinks.company.map((link) => (
+              <a key={link.labelKey} href={link.href} className={classes.columnLink}>
+                {t(link.labelKey)}
+              </a>
+            ))}
+          </div>
+
           {/* Hosting Services Column */}
           <div>
             <h4 className={classes.columnTitle}>

@@ -267,6 +267,27 @@
   white-space: nowrap;
 }
 
+/* ── Message form ──────────────────────────────────────────────────── */
+.form {
+  padding: 90px 0;
+  background: var(--dc-bg);
+  border-top: 1px solid var(--dc-hairline);
+}
+
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formMessage {
+  width: 100%;
+}
+
+.formSubmit {
+  align-self: flex-start;
+}
+
 /* ── Departments ────────────────────────────────────────────────────── */
 .departments {
   padding: 90px 0;

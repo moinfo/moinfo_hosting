@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Container } from "@mantine/core";
+import { Container, TextInput, Textarea, Button } from "@mantine/core";
 import { company } from "@/data/company";
 import classes from "./Contact.module.css";
 
@@ -168,10 +168,51 @@ export function ContactContent() {
         </Container>
       </section>
 
+      {/* Message form — delivered by FormSubmit.co directly to our inbox, no
+          backend of our own needed for a static export. First submission
+          after setup requires a one-time confirmation click in an email sent
+          to info@moinfo.co.tz. */}
+      <section className={classes.form}>
+        <Container size="sm">
+          <div className={classes.sectionEyebrow}>03 · Send a message</div>
+          <h2 className={classes.sectionTitle}>Prefer to write it down?</h2>
+          <form
+            action={`https://formsubmit.co/${company.email}`}
+            method="POST"
+            className={classes.formGrid}
+          >
+            <input type="hidden" name="_subject" value="New message from moinfo.co.tz" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value={`${company.website}/contact`} />
+            <input type="text" name="_honey" style={{ display: "none" }} tabIndex={-1} autoComplete="off" />
+
+            <TextInput name="name" label="Your name" placeholder="Jina lako" required />
+            <TextInput name="email" type="email" label="Email" placeholder="you@example.com" required />
+            <Textarea
+              name="message"
+              label="Message"
+              placeholder="How can we help?"
+              minRows={4}
+              required
+              className={classes.formMessage}
+            />
+            <Button
+              type="submit"
+              size="md"
+              variant="gradient"
+              gradient={{ from: "brand-blue", to: "brand-green", deg: 135 }}
+              className={classes.formSubmit}
+            >
+              Send Message
+            </Button>
+          </form>
+        </Container>
+      </section>
+
       {/* Departments */}
       <section className={classes.departments}>
         <Container size="xl">
-          <div className={classes.sectionEyebrow}>03 · Departments</div>
+          <div className={classes.sectionEyebrow}>04 · Departments</div>
           <h2 className={classes.sectionTitle}>Reach the right desk</h2>
           <div className={classes.deptGrid}>
             {DEPARTMENTS.map((d) => (

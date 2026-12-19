@@ -209,6 +209,11 @@ export function PrivacyContent() {
           fulfill the purposes outlined in this policy, comply with legal
           requirements, and support our legitimate business operations. When
           data is no longer needed, it is securely deleted or anonymized.
+          Billing, invoicing and other financial records are kept for at
+          least five (5) years, in line with record-keeping requirements
+          under Tanzanian tax law. Support tickets and correspondence are
+          kept for the life of your account plus a reasonable period
+          afterward, to handle any follow-up queries or disputes.
         </Text>
 
         {/* 9. Third-Party Services */}

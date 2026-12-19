@@ -69,7 +69,6 @@ export function WebDesignPromo() {
               </p>
               <div className={classes.priceHighlight}>
                 <div>
-                  <div className={classes.priceLabel}>{t("webDesign.from")}</div>
                   <div className={classes.priceAmount}>TSh 250,000</div>
                   <div className={classes.priceUnit}>{t("webDesign.perMonth")}</div>
                 </div>

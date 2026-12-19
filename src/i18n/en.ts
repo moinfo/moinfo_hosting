@@ -392,7 +392,6 @@ export const en: Translations = {
   "webDesign.cta": "Learn More at MoinfoTech",
   "webDesign.cardTitle": "Web Design Services",
   "webDesign.startingFrom": "Starting from",
-  "webDesign.from": "From",
   "webDesign.perMonth": "per month",
 
   // Stats

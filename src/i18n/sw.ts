@@ -393,7 +393,6 @@ export const sw: Translations = {
   "webDesign.cta": "Jifunze Zaidi MoinfoTech",
   "webDesign.cardTitle": "Huduma za Ubunifu wa Tovuti",
   "webDesign.startingFrom": "Kuanzia",
-  "webDesign.from": "Kuanzia",
   "webDesign.perMonth": "kwa mwezi",
 
   // Stats

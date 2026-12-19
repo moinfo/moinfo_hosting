@@ -3,7 +3,11 @@
 import { useState, useEffect, useRef } from "react";
 
 export function useAnimatedCounter(end: number, duration = 2000) {
-  const [count, setCount] = useState(0);
+  // Starts at the real value, not 0, so static/pre-hydration output (what a
+  // crawler or a user sees before JS runs) never shows "0+"/"0%" alongside
+  // other already-correct numbers on the page. The scroll-into-view count-up
+  // still plays for JS users: the observer resets to 0 right as it starts.
+  const [count, setCount] = useState(end);
   const [hasAnimated, setHasAnimated] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -15,6 +19,7 @@ export function useAnimatedCounter(end: number, duration = 2000) {
       ([entry]) => {
         if (entry.isIntersecting && !hasAnimated) {
           setHasAnimated(true);
+          setCount(0);
 
           const startTime = Date.now();
           const timer = setInterval(() => {

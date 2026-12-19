@@ -10,7 +10,7 @@ import classes from "./Contact.module.css";
  *
  * Every figure here is real and already published elsewhere on the site or in
  * the design handoff — address, both phone numbers, TIN and the department
- * mailboxes. Nothing is placeholder except the map, which needs an embed.
+ * mailboxes.
  */
 
 const CHANNELS = [
@@ -142,9 +142,14 @@ export function ContactContent() {
               </div>
             </dl>
 
-            {/* A real embed still needs to go here — see the handoff's assets note. */}
-            <div className={classes.mapPlaceholder} role="img" aria-label="Map placeholder">
-              MAP — NJUWENI HOTEL, KIBAHA
+            <div className={classes.map}>
+              <iframe
+                title="Moinfo office — Njuweni Hotel, Kibaha"
+                src="https://www.google.com/maps?q=Njuweni+Hotel,+Kibaha,+Tanzania&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
 

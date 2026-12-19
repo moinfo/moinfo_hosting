@@ -7,18 +7,29 @@ import { useLanguage } from "@/i18n/LanguageContext";
 import classes from "./Testimonials.module.css";
 
 /**
- * Real review-platform links only — no star ratings or quotes here, because
- * we don't have a live feed of real reviews wired up yet (no Trustpilot
- * TrustBox business-unit ID, no Google Place ID). Showing a number we can't
- * back with real data would just be a fabricated rating.
+ * Real review-platform links. Scores are only shown where we've manually
+ * verified a real number on the platform itself (no Trustpilot TrustBox
+ * business-unit ID or Google Place ID wired up yet for a live feed) — this
+ * is a snapshot, not a live sync, so it needs a manual refresh as reviews
+ * come in. Never show a score here that hasn't been checked on the real
+ * page; that's a fabricated rating.
  */
-const PLATFORMS = [
+const PLATFORMS: {
+  key: string;
+  color: string;
+  href: string;
+  titleKey: string;
+  ctaKey: string;
+  rating?: { score: string; label: string; count: number; asOf: string };
+}[] = [
   {
     key: "trustpilot",
     color: "#00b67a",
-    href: "https://www.trustpilot.com/evaluate/moinfo.co.tz",
+    href: "https://www.trustpilot.com/review/moinfo.co.tz",
     titleKey: "testimonials.trustpilot",
     ctaKey: "testimonials.trustpilotCta",
+    // Verified on trustpilot.com/review/moinfo.co.tz — update when it changes.
+    rating: { score: "3.8", label: "Great", count: 2, asOf: "Dec 2026" },
   },
   {
     key: "google",
@@ -53,7 +64,21 @@ export function Testimonials() {
         <SimpleGrid cols={{ base: 1, sm: 3 }} spacing="lg" maw={1000} mx="auto">
           {PLATFORMS.map((p) => (
             <Card key={p.key} padding="lg" radius="md" withBorder ta="center">
-              <Text fw={700} size="lg" c={p.color}>
+              {p.rating && (
+                <>
+                  <Text fz="2rem" fw={700} lh={1}>
+                    {p.rating.score}
+                    <Text component="span" fz="sm" fw={400} c="dimmed">
+                      /5
+                    </Text>
+                  </Text>
+                  <Text size="sm" c="dimmed">
+                    {p.rating.label} · {p.rating.count} review
+                    {p.rating.count === 1 ? "" : "s"}
+                  </Text>
+                </>
+              )}
+              <Text fw={700} size="lg" c={p.color} mt={p.rating ? "xs" : undefined}>
                 {t(p.titleKey)}
               </Text>
               <Button

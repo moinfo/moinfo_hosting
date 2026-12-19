@@ -29,7 +29,7 @@ function StatItem({ end, suffix, labelKey }: StatItemProps) {
 
 /** Used only if the build-time fetch of /public/stats fails outright —
  * real figures as last checked, not an invented round number. */
-const FALLBACK_STATS: PublicStats = { domains: 326, hosting_accounts: 109, clients: 157 };
+const FALLBACK_STATS: PublicStats = { domains: 326, hosting_accounts: 109, clients: 312 };
 
 interface StatsProps {
   publicStats?: PublicStats | null;

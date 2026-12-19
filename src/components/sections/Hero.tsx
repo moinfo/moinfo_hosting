@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Container } from "@mantine/core";
 import Link from "next/link";
+import { DomainOfferBanner } from "@/components/ui/DomainOfferBanner";
+import { offerPrice, useDomainOffer } from "@/data/domainOffer";
 import { tldPrices } from "@/data/domains";
 import { fromPrice, priceIndexRows } from "@/data/priceIndex";
 import {
@@ -41,6 +43,7 @@ export function Hero() {
     }
   };
 
+  const offerActive = useDomainOffer();
   const chips = tldPrices.slice(0, 6);
   const remaining = tldPrices.length - chips.length;
 
@@ -57,6 +60,8 @@ export function Hero() {
 
           <h1 className={classes.title}>{t("hero.title")}</h1>
           <p className={classes.lede}>{t("hero.lede")}</p>
+
+          <DomainOfferBanner alignStart />
 
           {/* Terminal-style availability panel */}
           <div className={classes.panel}>
@@ -141,7 +146,7 @@ export function Hero() {
                   className={`${classes.chip} ${i === 0 ? classes.chipLead : ""}`}
                 >
                   {tld.tld}
-                  <span className={classes.chipPrice}>{digitsOf(tld.price)}</span>
+                  <span className={classes.chipPrice}>{digitsOf(offerPrice(tld.tld, tld.price, offerActive))}</span>
                 </span>
               ))}
               {remaining > 0 && (

@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { Container } from "@mantine/core";
+import { DomainOfferBanner } from "@/components/ui/DomainOfferBanner";
 import { PricingCard } from "@/components/ui/PricingCard";
+import { FREE_DOMAIN_CATEGORIES } from "@/data/domainOffer";
 import { pricingCategories } from "@/data/pricing";
 import { domainUrl } from "@/data/mobilling";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -107,6 +109,8 @@ export function HostingHero({
             <div className={classes.plansEyebrow}>{t("svc.plansEyebrow")}</div>
             <h2 className={classes.plansTitle}>{t("svc.plansTitle")}</h2>
           </div>
+
+          {FREE_DOMAIN_CATEGORIES.includes(categoryKey) && <DomainOfferBanner />}
 
           <div
             className={classes.grid}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Container } from "@mantine/core";
 import Link from "next/link";
 import { company } from "@/data/company";
+import { useDomainOffer } from "@/data/domainOffer";
 import { isSabaSabaActive } from "@/data/sabaSaba";
 import { useScrolled } from "@/hooks/useScrolled";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -41,6 +42,7 @@ function DarClock() {
 export function TopBar() {
   const scrolled = useScrolled(100);
   const { t } = useLanguage();
+  const showOffer = useDomainOffer();
   const showSabaSaba = isSabaSabaActive();
 
   return (
@@ -58,6 +60,11 @@ export function TopBar() {
         </div>
 
         <div className={classes.contactGroup}>
+          {showOffer && (
+            <Link href="/#domains" className={classes.sabaSabaBadge}>
+              {t("topbar.offer")}
+            </Link>
+          )}
           {showSabaSaba && (
             <Link href="/saba-saba" className={classes.sabaSabaBadge}>
               {t("topbar.sabaSaba")}

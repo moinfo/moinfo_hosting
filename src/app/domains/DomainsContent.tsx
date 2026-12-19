@@ -29,6 +29,7 @@ import {
   IconLock,
   IconHeadset,
 } from "@tabler/icons-react";
+import { DomainOfferBanner } from "@/components/ui/DomainOfferBanner";
 import { tldPrices } from "@/data/domains";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { Language } from "@/i18n/types";
@@ -361,6 +362,8 @@ export function DomainsContent() {
             <Text size="lg" c="dimmed" maw={700} ta="center">
               {copy.heroDescription}
             </Text>
+
+            <DomainOfferBanner />
 
             <div className={classes.searchBox}>
               <IconSearch size={20} className={classes.searchIcon} />

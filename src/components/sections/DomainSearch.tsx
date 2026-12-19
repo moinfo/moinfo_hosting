@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Container } from "@mantine/core";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { offerPrice, useDomainOffer } from "@/data/domainOffer";
 import { tldPrices } from "@/data/domains";
 import {
   checkDomain,
@@ -48,21 +49,13 @@ function usePricePills(extraGtlds: number) {
   return pills;
 }
 
-const PROMO_START = new Date("2026-04-01T00:00:00");
-const PROMO_END = new Date("2026-06-30T23:59:59");
-
-function isPromoActive() {
-  const now = new Date();
-  return now >= PROMO_START && now <= PROMO_END;
-}
-
 export function DomainSearch() {
   const [domain, setDomain] = useState("");
   const [result, setResult] = useState<DomainCheckResult | null>(null);
   const [checking, setChecking] = useState(false);
   const [error, setError] = useState(false);
   const { t } = useLanguage();
-  const showPromo = isPromoActive();
+  const offerActive = useDomainOffer();
   const pills = usePricePills(5);
 
   // Searching is public — no account needed. Signing in only happens on
@@ -92,16 +85,6 @@ export function DomainSearch() {
           title={t("domain.title")}
           description={t("domain.description")}
         />
-
-        {showPromo && (
-          <div className={classes.promoBanner}>
-            <span className={classes.promoTag}>🎉 Special Offer</span>
-            <span className={classes.promoText}>
-              Register any <strong>.tz domain</strong> at our best price — offer valid{" "}
-              <strong>1 April – 30 June 2026</strong>
-            </span>
-          </div>
-        )}
 
         <div className={classes.searchWrapper}>
           <div className={classes.searchBox}>
@@ -173,7 +156,7 @@ export function DomainSearch() {
             <div key={tld.tld} className={classes.pill}>
               <span className={classes.pillTld}>{tld.tld}</span>
               <span className={classes.pillPrice}>
-                {tld.price}
+                {offerPrice(tld.tld, tld.price, offerActive)}
                 {tld.period}
               </span>
             </div>

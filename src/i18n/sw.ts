@@ -47,6 +47,12 @@ export const sw: Translations = {
   "emailHosting.description": "Email hosting ya kitaalamu na uokoaji wa maafa, msaada 24/7, na dhamana ya kurudisha pesa siku 30.",
 
   // TopBar
+  "offer.greeting": "🎄 Krismasi Njema na Heri ya Mwaka Mpya! 🎆",
+  "offer.tag": "OFA YA SIKUKUU · hadi 15 Januari 2027",
+  "offer.price": "Sajili domain ya .co.tz kwa TSh 18,750",
+  "offer.freeDomain": "Domain BURE kwa mwaka 1 ukinunua package yoyote ya Web Hosting au Business Email",
+  "offer.terms": "Kwa usajili mpya wa .co.tz na .tz nyingine za ngazi ya pili. Baada ya mwaka: TSh 19,999/mwaka.",
+  "topbar.offer": "🎄 Ofa ya sikukuu: domain TSh 18,750",
   "topbar.whatsapp": "WhatsApp",
   "topbar.status": "MIFUMO YOTE INAFANYA KAZI · DHAMANA 99.9%",
   "topbar.sabaSaba": "\ud83c\udf89 Saba Saba \u2014 Punguzo hadi 50% (1\u201316 Jul)",

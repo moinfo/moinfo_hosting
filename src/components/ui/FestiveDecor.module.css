@@ -1,0 +1,85 @@
+.lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 300;
+  border-top: 2px solid #1f5f3a;
+}
+
+.bulb {
+  flex: 0 0 6px;
+  height: 8px;
+  border-radius: 40% 40% 50% 50%;
+  background: #e5383b;
+  box-shadow: 0 0 5px 1px #e5383b;
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+
+.bulb:nth-child(4n + 2) {
+  background: #ffc53d;
+  box-shadow: 0 0 5px 1px #ffc53d;
+  animation-delay: 0.4s;
+}
+
+.bulb:nth-child(4n + 3) {
+  background: #2fbf71;
+  box-shadow: 0 0 5px 1px #2fbf71;
+  animation-delay: 0.8s;
+}
+
+.bulb:nth-child(4n) {
+  background: #4a9bff;
+  box-shadow: 0 0 5px 1px #4a9bff;
+  animation-delay: 1.2s;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 250;
+}
+
+.flake {
+  position: absolute;
+  top: -24px;
+  color: #8ec5ff;
+  opacity: 0.55;
+  animation: fall linear infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(30px, 105vh, 0) rotate(360deg);
+  }
+}
+
+/* Narrow screens: fewer bulbs, so they do not crowd. */
+@media (max-width: 640px) {
+  .bulb:nth-child(n + 19) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+
+  .snow {
+    display: none;
+  }
+}

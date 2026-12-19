@@ -47,6 +47,12 @@ export const en: Translations = {
   "emailHosting.description": "Professional email hosting with disaster recovery backups, 24/7 support, and 30-day money-back guarantee.",
 
   // TopBar
+  "offer.greeting": "🎄 Merry Christmas & Happy New Year! 🎆",
+  "offer.tag": "HOLIDAY OFFER · until 15 January 2027",
+  "offer.price": "Register a .co.tz domain for TSh 18,750",
+  "offer.freeDomain": "FREE domain for 1 year with any Web Hosting or Business Email package",
+  "offer.terms": "New .co.tz and other .tz second-level domains. Renews at TSh 19,999/year.",
+  "topbar.offer": "🎄 Holiday offer: domain TSh 18,750",
   "topbar.whatsapp": "WhatsApp",
   "topbar.status": "ALL SYSTEMS OPERATIONAL · 99.9% UPTIME GUARANTEE",
   "topbar.sabaSaba": "🎉 Saba Saba — up to 50% OFF (1–16 Jul)",

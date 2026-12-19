@@ -12,6 +12,7 @@ import { TopBar } from "@/components/layout/TopBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { TawkTo } from "@/components/ui/TawkTo";
+import { FestiveDecor } from "@/components/ui/FestiveDecor";
 import { WhatsAppFloat } from "@/components/ui/WhatsAppFloat";
 import { WorldCupBadge } from "@/components/ui/WorldCupBadge";
 
@@ -253,6 +254,7 @@ export default function RootLayout({
             <Footer />
             <TawkTo />
             <WhatsAppFloat />
+            <FestiveDecor />
             <WorldCupBadge />
           </LanguageProvider>
         </MantineProvider>

@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { Button, Container, Tabs } from "@mantine/core";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { DomainOfferBanner } from "@/components/ui/DomainOfferBanner";
 import { PricingCard } from "@/components/ui/PricingCard";
+import { FREE_DOMAIN_CATEGORIES } from "@/data/domainOffer";
 import { pricingCategories } from "@/data/pricing";
 import { useLanguage } from "@/i18n/LanguageContext";
 import classes from "./PricingPlans.module.css";
@@ -32,6 +34,7 @@ export function PricingPlans() {
 
           {visibleCategories.map((cat) => (
             <Tabs.Panel key={cat.key} value={cat.key}>
+              {FREE_DOMAIN_CATEGORIES.includes(cat.key) && <DomainOfferBanner />}
               <div
                 className={classes.grid}
                 style={cat.columns ? { gridTemplateColumns: `repeat(${cat.columns}, 1fr)` } : undefined}

@@ -298,7 +298,15 @@ const copyByLang = {
   },
 };
 
-export function DomainsContent() {
+interface DomainsContentProps {
+  /** Catalog fetched at build time, so the static HTML already carries real
+   * prices instead of a spinner — matters for crawlers and the first paint
+   * before client JS can run its own fetch. Null if that build-time fetch
+   * failed; the client-side fetch below still gets a chance to fill it in. */
+  initialCatalog?: DomainCatalogEntry[] | null;
+}
+
+export function DomainsContent({ initialCatalog = null }: DomainsContentProps) {
   const { t, language } = useLanguage();
   const copy = copyByLang[language];
   const features = featuresByLang[language];
@@ -310,16 +318,22 @@ export function DomainsContent() {
 
   // The full on-sale catalog (hundreds of TLDs via our Name.com + FRED
   // integration) — live, so it can never drift from what MoBilling actually
-  // sells. Falls back to the short static list if the fetch fails, so the
-  // page still shows something rather than an empty table.
-  const [catalog, setCatalog] = useState<DomainCatalogEntry[] | null>(null);
+  // sells. Re-fetched on mount to stay fresh; falls back to the short static
+  // list only if there's no catalog at all (neither the build-time one nor a
+  // successful client fetch), so the page still shows something rather than
+  // an empty table.
+  const [catalog, setCatalog] = useState<DomainCatalogEntry[] | null>(initialCatalog);
   const [catalogError, setCatalogError] = useState(false);
   const [tldFilter, setTldFilter] = useState("");
 
   useEffect(() => {
     getDomainCatalog()
       .then(setCatalog)
-      .catch(() => setCatalogError(true));
+      .catch(() => {
+        if (!initialCatalog) setCatalogError(true);
+      });
+    // Only ever meant to run once, against whatever catalog the page loaded with.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const filterText = tldFilter.trim().toLowerCase().replace(/^\./, "");

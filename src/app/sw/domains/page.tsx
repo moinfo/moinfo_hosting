@@ -1,6 +1,17 @@
 import type { Metadata } from "next";
 import { ForceLanguage } from "@/i18n/ForceLanguage";
 import { DomainsContent } from "../../domains/DomainsContent";
+import { getDomainCatalog, type DomainCatalogEntry } from "@/data/mobilling";
+
+// Fetched at build time so the static export ships real prices instead of a
+// spinner — important for crawlers and the first paint before client JS runs.
+async function fetchCatalogForBuild(): Promise<DomainCatalogEntry[] | null> {
+  try {
+    return await getDomainCatalog();
+  } catch {
+    return null;
+  }
+}
 
 export const metadata: Metadata = {
   title: "Sajili Domain .co.tz Tanzania",
@@ -29,10 +40,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function SwDomainsPage() {
+export default async function SwDomainsPage() {
+  const initialCatalog = await fetchCatalogForBuild();
   return (
     <ForceLanguage lang="sw">
-      <DomainsContent />
+      <DomainsContent initialCatalog={initialCatalog} />
     </ForceLanguage>
   );
 }

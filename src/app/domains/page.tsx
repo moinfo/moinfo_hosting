@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DomainsContent } from "./DomainsContent";
+import { getDomainCatalog, type DomainCatalogEntry } from "@/data/mobilling";
 
 export const metadata: Metadata = {
   title: "Cheap Domain Registration Tanzania",
@@ -45,6 +46,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function DomainsPage() {
-  return <DomainsContent />;
+// Fetched at build time so the static export ships real prices instead of a
+// spinner — important for crawlers and the first paint before client JS runs.
+async function fetchCatalogForBuild(): Promise<DomainCatalogEntry[] | null> {
+  try {
+    return await getDomainCatalog();
+  } catch {
+    return null;
+  }
+}
+
+export default async function DomainsPage() {
+  const initialCatalog = await fetchCatalogForBuild();
+  return <DomainsContent initialCatalog={initialCatalog} />;
 }

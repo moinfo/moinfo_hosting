@@ -12,7 +12,7 @@ export function TermsContent() {
           Terms of Service
         </Title>
         <Text c="dimmed" className={classes.lastUpdated}>
-          Last Updated: January 2024
+          Last Updated: March 2026
         </Text>
 
         <Text className={classes.paragraph}>

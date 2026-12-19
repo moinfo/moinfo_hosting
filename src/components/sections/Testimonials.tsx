@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, Container, Title, Text, Card, SimpleGrid } from "@mantine/core";
+import { Button, Container, Title, Text, Card, SimpleGrid, Group } from "@mantine/core";
 import { IconBrandFacebook } from "@tabler/icons-react";
 import { company } from "@/data/company";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -17,35 +17,39 @@ import classes from "./Testimonials.module.css";
 const PLATFORMS: {
   key: string;
   color: string;
-  href: string;
   titleKey: string;
-  ctaKey: string;
   rating?: { score: string; label: string; count: number; asOf: string };
+  /** One card can offer more than one review target — e.g. Google has a
+   * separate profile for the company and for its CEO. */
+  links: { href: string; ctaKey: string }[];
 }[] = [
   {
     key: "trustpilot",
     color: "#00b67a",
-    href: "https://www.trustpilot.com/review/moinfo.co.tz",
     titleKey: "testimonials.trustpilot",
-    ctaKey: "testimonials.trustpilotCta",
     // Verified on trustpilot.com/review/moinfo.co.tz — update when it changes.
     rating: { score: "3.8", label: "Great", count: 2, asOf: "Dec 2026" },
+    links: [
+      { href: "https://www.trustpilot.com/review/moinfo.co.tz", ctaKey: "testimonials.trustpilotCta" },
+    ],
   },
   {
     key: "google",
     color: "#4285f4",
-    // Google Business Profile's own short link — opens straight into the
-    // review form, not just a Maps search.
-    href: "https://g.page/r/CVFdx-N1Rm1NEAI/review",
     titleKey: "testimonials.google",
-    ctaKey: "testimonials.googleCta",
+    // Google Business Profile's own short links — open straight into the
+    // review form, not just a Maps search. The company and its CEO each
+    // have their own Google Business profile.
+    links: [
+      { href: "https://g.page/r/CVFdx-N1Rm1NEAE/review", ctaKey: "testimonials.googleCompanyCta" },
+      { href: "https://g.page/r/CVFdx-N1Rm1NEAI/review", ctaKey: "testimonials.googleCeoCta" },
+    ],
   },
   {
     key: "facebook",
     color: "#1877f2",
-    href: company.social.facebook,
     titleKey: "testimonials.facebook",
-    ctaKey: "testimonials.facebookCta",
+    links: [{ href: company.social.facebook, ctaKey: "testimonials.facebookCta" }],
   },
 ];
 
@@ -83,18 +87,22 @@ export function Testimonials() {
               <Text fw={700} size="lg" c={p.color} mt={p.rating ? "xs" : undefined}>
                 {t(p.titleKey)}
               </Text>
-              <Button
-                component="a"
-                href={p.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="light"
-                size="xs"
-                mt="sm"
-                leftSection={p.key === "facebook" ? <IconBrandFacebook size={14} /> : undefined}
-              >
-                {t(p.ctaKey)}
-              </Button>
+              <Group justify="center" gap="xs" mt="sm" wrap="wrap">
+                {p.links.map((link) => (
+                  <Button
+                    key={link.href}
+                    component="a"
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="light"
+                    size="xs"
+                    leftSection={p.key === "facebook" ? <IconBrandFacebook size={14} /> : undefined}
+                  >
+                    {t(link.ctaKey)}
+                  </Button>
+                ))}
+              </Group>
             </Card>
           ))}
         </SimpleGrid>

@@ -408,7 +408,7 @@ export const en: Translations = {
   "testimonials.trustpilot": "Trustpilot",
   "testimonials.trustpilotCta": "Read & Leave a Review",
   "testimonials.google": "Google",
-  "testimonials.googleCta": "Find Us on Google",
+  "testimonials.googleCta": "Leave a Review",
   "testimonials.facebook": "Facebook",
   "testimonials.facebookCta": "Visit Our Page",
 

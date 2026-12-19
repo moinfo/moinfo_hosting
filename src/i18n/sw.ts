@@ -409,7 +409,7 @@ export const sw: Translations = {
   "testimonials.trustpilot": "Trustpilot",
   "testimonials.trustpilotCta": "Soma na Uachie Maoni",
   "testimonials.google": "Google",
-  "testimonials.googleCta": "Tupate kwenye Google",
+  "testimonials.googleCta": "Tuachie Maoni",
   "testimonials.facebook": "Facebook",
   "testimonials.facebookCta": "Tembelea Ukurasa Wetu",
 

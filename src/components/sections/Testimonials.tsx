@@ -34,7 +34,9 @@ const PLATFORMS: {
   {
     key: "google",
     color: "#4285f4",
-    href: "https://www.google.com/maps/search/?api=1&query=Moinfo+Hosting+Kibaha",
+    // Google Business Profile's own short link — opens straight into the
+    // review form, not just a Maps search.
+    href: "https://g.page/r/CVFdx-N1Rm1NEAI/review",
     titleKey: "testimonials.google",
     ctaKey: "testimonials.googleCta",
   },

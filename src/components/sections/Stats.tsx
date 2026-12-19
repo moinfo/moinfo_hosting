@@ -3,6 +3,7 @@
 import { Container } from "@mantine/core";
 import { useAnimatedCounter } from "@/hooks/useAnimatedCounter";
 import { useLanguage } from "@/i18n/LanguageContext";
+import type { PublicStats } from "@/data/mobilling";
 import classes from "./Stats.module.css";
 
 interface StatItemProps {
@@ -26,14 +27,24 @@ function StatItem({ end, suffix, labelKey }: StatItemProps) {
   );
 }
 
-const stats = [
-  { end: 100, suffix: "+", labelKey: "stats.websites" },
-  { end: 500, suffix: "+", labelKey: "stats.domains" },
-  { end: 200, suffix: "+", labelKey: "stats.clients" },
-  { end: 99.9, suffix: "%", labelKey: "stats.uptime" },
-];
+/** Used only if the build-time fetch of /public/stats fails outright —
+ * real figures as last checked, not an invented round number. */
+const FALLBACK_STATS: PublicStats = { domains: 326, hosting_accounts: 109, clients: 157 };
 
-export function Stats() {
+interface StatsProps {
+  publicStats?: PublicStats | null;
+}
+
+export function Stats({ publicStats }: StatsProps) {
+  const real = publicStats ?? FALLBACK_STATS;
+
+  const stats = [
+    { end: real.hosting_accounts, suffix: "+", labelKey: "stats.websites" },
+    { end: real.domains, suffix: "+", labelKey: "stats.domains" },
+    { end: real.clients, suffix: "+", labelKey: "stats.clients" },
+    { end: 99.9, suffix: "%", labelKey: "stats.uptime" },
+  ];
+
   return (
     <section className={classes.section}>
       <Container size="xl">

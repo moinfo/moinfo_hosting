@@ -80,6 +80,26 @@ export async function getDomainCatalog(): Promise<DomainCatalogEntry[]> {
   return body.data as DomainCatalogEntry[];
 }
 
+export interface PublicStats {
+  domains: number;
+  hosting_accounts: number;
+  clients: number;
+}
+
+/**
+ * Real, all-time trust-counter figures — backed by GET /api/public/stats,
+ * a tenant-scoped aggregate (no per-client data). Used by the homepage
+ * stats section so "Domains Managed" etc. never drift into hand-typed
+ * marketing numbers.
+ */
+export async function getPublicStats(): Promise<PublicStats> {
+  const res = await fetch(`${MOBILLING_API}/public/stats`, {
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error(`Public stats failed (${res.status})`);
+  return res.json();
+}
+
 /** "mybusiness" -> "mybusiness.co.tz"; leaves an explicit extension alone. */
 export function normaliseDomain(input: string): string {
   const cleaned = input

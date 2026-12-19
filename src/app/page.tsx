@@ -6,8 +6,22 @@ import { WebDesignPromo } from "@/components/sections/WebDesignPromo";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Stats } from "@/components/sections/Stats";
 import { CTA } from "@/components/sections/CTA";
+import { getPublicStats, type PublicStats } from "@/data/mobilling";
 
-export default function HomePage() {
+// Fetched at build time so the static export ships real trust-counter
+// figures instead of a hand-typed guess — see Stats.tsx's fallback for
+// what's used if this fails.
+async function fetchStatsForBuild(): Promise<PublicStats | null> {
+  try {
+    return await getPublicStats();
+  } catch {
+    return null;
+  }
+}
+
+export default async function HomePage() {
+  const publicStats = await fetchStatsForBuild();
+
   return (
     <>
       <Hero />
@@ -16,7 +30,7 @@ export default function HomePage() {
       <Features />
       <WebDesignPromo />
       <Testimonials />
-      <Stats />
+      <Stats publicStats={publicStats} />
       <CTA />
     </>
   );
